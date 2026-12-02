@@ -1,0 +1,495 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="ORDI - Your sakura-inspired personal productivity workspace">
+
+    <meta name="theme-color" content="#fff8f8">
+
+    <title>ORDI | Own Your Time</title>
+
+    <!-- STYLESHEETS -->
+    <link rel="stylesheet" href="assests/css/style.css">
+    <link rel="stylesheet" href="assests/css/responsive.css">
+    <link rel="stylesheet" href="assests/css/schedule.css">
+    <link rel="stylesheet" href="assests/css/sakura.css">
+
+    <!-- JAVASCRIPT -->
+    <script type="module" src="js/main.js"></script>
+
+</head>
+
+<body>
+
+    <div class="app-layout">
+
+        <!-- SIDEBAR -->
+
+        <aside class="sidebar">
+
+            <a href="#" class="brand">
+                ORDI<span>.</span>
+            </a>
+
+            <p class="nav-label">WORKSPACE</p>
+
+            <nav class="navigation">
+
+                <a href="#" class="nav-link active">
+                    <span>⌂</span> Overview
+                </a>
+
+                <a href="#" class="nav-link">
+                    <span>▣</span> My Tasks
+                </a>
+
+                <a href="#scheduleSection" class="nav-link">
+                    <span>▦</span> Schedule
+                </a>
+
+                <a href="#" class="nav-link">
+                    <span>◷</span> Focus Timer
+                </a>
+
+                <a href="#" class="nav-link">
+                    <span>▥</span> Analytics
+                </a>
+
+            </nav>
+
+            <div class="sidebar-bottom">
+
+                <a href="#" class="nav-link">
+                    <span>⚙</span> Settings
+                </a>
+
+                <div class="profile">
+
+                    <div class="avatar">D</div>
+
+                    <div>
+                        <h4>My Workspace</h4>
+                        <p>Personal account</p>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </aside>
+
+
+        <!-- MAIN CONTENT -->
+
+        <main class="main-content">
+
+            <!-- TOPBAR -->
+
+            <header class="topbar">
+
+                <div>
+                    <p class="breadcrumb">WORKSPACE / OVERVIEW</p>
+                </div>
+
+                <div class="topbar-actions">
+
+                    <button class="icon-button" aria-label="Notifications">
+                        ♧
+                    </button>
+
+                    <div class="avatar">D</div>
+
+                </div>
+
+            </header>
+
+
+            <!-- DASHBOARD -->
+
+            <section class="dashboard" id="overviewSection">
+
+                <!-- WELCOME -->
+
+                <div class="welcome-section">
+
+                    <div>
+
+                        <p class="eyebrow" id="welcomeGreeting">YOUR PERSONAL WORKSPACE</p>
+
+                        <h1>Own your time<span>.</span></h1>
+
+                        <p class="welcome-text">
+                            A little more intentional, every day.
+                        </p>
+
+                        <div class="date-display">
+                            <span>✦</span>
+                            <time id="todayDate">YOUR DAY, YOUR WAY</time>
+                        </div>
+                    </div>
+
+                    <div class="welcome-art">
+                        <img
+                            class="welcome-illustration"
+                            src="https://media.istockphoto.com/id/1326555400/vector/a-cute-young-girl-points-to-the-left.jpg?s=612x612&amp;w=0&amp;k=20&amp;c=S7UBMukb592dAMuuSZLnZ6MEYkkX63PYpIB2okJ8rOQ="
+                            alt="A cute girl pointing toward your daily plans"
+                            fetchpriority="high"
+                        >
+                    </div>
+
+                </div>
+
+
+                <!-- ANALYTICS -->
+
+                <section class="stats-grid">
+
+                    <article class="stat-card">
+
+                        <p>TOTAL FOCUS TIME</p>
+
+                        <h2 id="focusTimeStat">00h 00m</h2>
+
+                        <span id="focusTimeHint">Complete a session to log time</span>
+
+                    </article>
+
+
+                    <article class="stat-card">
+
+                        <p>TASKS COMPLETED</p>
+
+                        <h2 id="tasksCompletedStat">00 / 00</h2>
+
+                        <span>Your daily progress</span>
+
+                    </article>
+
+
+                    <article class="stat-card">
+
+                        <p>DAILY PRODUCTIVITY</p>
+
+                        <h2 id="dailyProductivityStat">0%</h2>
+
+                        <span>Keep moving forward</span>
+
+                    </article>
+
+                </section>
+
+
+                <!-- CONTENT GRID -->
+
+                <section class="content-grid">
+
+
+                    <!-- TASKS -->
+
+                    <article class="panel tasks-panel">
+
+                        <div class="panel-header">
+
+                            <div>
+
+                                <p class="eyebrow">STAY ORGANIZED</p>
+
+                                <h2>Today's Tasks</h2>
+
+                            </div>
+
+                            <button class="text-button" type="button">
+                                View all →
+                            </button>
+
+                        </div>
+
+
+                        <!-- TASK CONTROLS -->
+
+                        <div class="task-controls">
+
+                            <form id="taskForm" class="task-form">
+
+                                <input
+                                    type="text"
+                                    id="taskInput"
+                                    placeholder="What needs to be done?"
+                                    maxlength="80"
+                                    required
+                                >
+
+                                <select id="taskPriority">
+
+                                    <option value="Low">Low Priority</option>
+
+                                    <option value="Medium" selected>
+                                        Medium Priority
+                                    </option>
+
+                                    <option value="High">High Priority</option>
+
+                                </select>
+
+                                <button type="submit" class="primary-button">
+                                    + Add Task
+                                </button>
+
+                            </form>
+
+
+                            <!-- TASK FILTERS -->
+
+                            <div class="task-filters">
+
+                                <input
+                                    type="search"
+                                    id="taskSearch"
+                                    placeholder="Search your tasks..."
+                                >
+
+                                <select id="priorityFilter">
+
+                                    <option value="All">All Priorities</option>
+                                    <option value="High">High</option>
+                                    <option value="Medium">Medium</option>
+                                    <option value="Low">Low</option>
+
+                                </select>
+
+                                <select id="statusFilter">
+
+                                    <option value="All">All Tasks</option>
+                                    <option value="Pending">Pending</option>
+                                    <option value="Completed">Completed</option>
+
+                                </select>
+
+                            </div>
+
+
+                            <!-- TASK SUMMARY -->
+
+                            <div class="task-summary">
+
+                                <span id="taskCount">0 tasks</span>
+
+                                <span id="completedCount">0 completed</span>
+
+                            </div>
+
+
+                            <!-- TASK LIST -->
+
+                            <div id="taskList" class="task-list">
+
+                                <div class="empty-state">
+
+                                    <div class="empty-icon">✦</div>
+
+                                    <h3>Your day is a blank canvas.</h3>
+
+                                    <p>
+                                        Add your first task and make it count.
+                                    </p>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </article>
+
+
+                    <!-- DAILY SCHEDULE -->
+
+                    <article
+                        class="panel schedule-panel"
+                        id="scheduleSection"
+                    >
+
+                        <div class="panel-header">
+
+                            <div>
+
+                                <p class="eyebrow">PLAN AHEAD</p>
+
+                                <h2>Daily Schedule</h2>
+
+                            </div>
+
+                            <span class="small-tag">TODAY</span>
+
+                        </div>
+
+
+                        <!-- ADD ACTIVITY BUTTON -->
+
+                        <button
+                            class="text-button"
+                            id="addScheduleBtn"
+                            type="button"
+                        >
+                            + Add Activity
+                        </button>
+
+
+                        <!-- SCHEDULE FORM -->
+
+                        <div class="schedule-form" id="scheduleForm" hidden>
+
+                            <h3>Add New Activity</h3>
+
+                            <form id="activityForm">
+
+                                <input
+                                    type="text"
+                                    id="activityTitle"
+                                    placeholder="Activity name"
+                                    maxlength="80"
+                                    required
+                                >
+
+                                <select id="activityCategory" required>
+
+                                    <option value="">
+                                        Select category
+                                    </option>
+
+                                    <option value="Study">Study</option>
+
+                                    <option value="Work">Work</option>
+
+                                    <option value="Personal">Personal</option>
+
+                                    <option value="Health">Health</option>
+
+                                </select>
+
+
+                                <label for="startTime">
+                                    Start Time
+                                </label>
+
+                                <input
+                                    type="time"
+                                    id="startTime"
+                                    required
+                                >
+
+
+                                <label for="endTime">
+                                    End Time
+                                </label>
+
+                                <input
+                                    type="time"
+                                    id="endTime"
+                                    required
+                                >
+
+
+                                <button
+                                    type="submit"
+                                    class="primary-button"
+                                >
+                                    Save Activity
+                                </button>
+
+
+                                <button
+                                    type="button"
+                                    id="cancelScheduleBtn"
+                                    class="text-button"
+                                >
+                                    Cancel
+                                </button>
+
+                            </form>
+
+                        </div>
+
+
+                        <!-- SCHEDULE LIST -->
+
+                        <div class="schedule-list" id="scheduleList">
+
+                            <div class="schedule-empty">
+
+                                <span>◷</span>
+
+                                <p>
+                                    Your schedule is waiting.
+                                </p>
+
+                            </div>
+
+                        </div>
+
+                    </article>
+
+
+                    <!-- FOCUS TIMER -->
+
+                    <article class="panel focus-panel">
+
+                        <div class="panel-header">
+
+                            <div>
+
+                                <p class="eyebrow">STAY IN THE MOMENT</p>
+
+                                <h2>Focus Session</h2>
+
+                            </div>
+
+                            <span class="small-tag">POMODORO</span>
+
+                        </div>
+
+
+                        <div class="timer-circle">
+
+                            <div>
+
+                                <h2>25:00</h2>
+
+                                <p>MINUTES</p>
+
+                            </div>
+
+                        </div>
+
+
+                        <button class="primary-button timer-button">
+                            Start focusing →
+                        </button>
+
+                    </article>
+
+
+                </section>
+
+
+                <!-- FOOTER -->
+
+                <footer class="footer">
+
+                    MADE WITH INTENTION. © 2026 ORDI.
+
+                </footer>
+
+            </section>
+
+        </main>
+
+    </div>
+
+</body>
+
+</html>

@@ -1,0 +1,270 @@
+:root {
+    --lavender: #f0c4d5;
+    --violet: #c65e87;
+    --deep-violet: #8e4266;
+    --peach: #f2b5a7;
+    --coral: #e58b91;
+    --muted: #96828b;
+    --border: rgba(142, 66, 102, 0.12);
+    --shadow-soft: 0 12px 36px rgba(142, 66, 102, 0.08);
+    --shadow-raised: 0 20px 48px rgba(142, 66, 102, 0.15);
+}
+
+body {
+    background:
+        radial-gradient(ellipse at 86% 0%, rgba(245, 196, 216, 0.28), transparent 34rem),
+        radial-gradient(ellipse at 15% 90%, rgba(249, 218, 198, 0.22), transparent 28rem),
+        #fffaf7;
+}
+
+body::after {
+    position: fixed;
+    z-index: 0;
+    inset: 0;
+    background-image:
+        linear-gradient(rgba(255, 250, 247, 0.68), rgba(255, 250, 247, 0.76)),
+        url("https://i.pinimg.com/736x/12/18/61/121861979535d7883e14d70526a53632.jpg");
+    background-position: center;
+    background-size: cover;
+    content: "";
+    pointer-events: none;
+}
+
+.sidebar {
+    background:
+        radial-gradient(circle at 10% 8%, rgba(255, 255, 255, 0.28), transparent 14rem),
+        radial-gradient(circle at 90% 70%, rgba(255, 223, 208, 0.2), transparent 14rem),
+        linear-gradient(175deg, #a64f78 0%, #c66d91 48%, #db91a8 100%);
+    box-shadow: 14px 0 40px rgba(142, 66, 102, 0.16);
+}
+
+.sidebar .nav-link.active::before {
+    background: #ffe2b7;
+    box-shadow: 0 0 12px rgba(255, 226, 183, 0.7);
+}
+
+.topbar {
+    background: rgba(255, 250, 247, 0.78);
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible {
+    outline-color: rgba(198, 94, 135, 0.4);
+}
+
+.welcome-section {
+    border-color: rgba(255, 255, 255, 0.98);
+    background-image:
+        linear-gradient(90deg, rgba(255, 255, 255, 0.96) 0%, rgba(255, 248, 248, 0.88) 51%, rgba(252, 235, 240, 0.48) 100%),
+        url("https://i.pinimg.com/736x/e8/3b/2a/e83b2a0c4067591509be2174ee0379d3.jpg");
+    background-position: center;
+    background-size: cover;
+}
+
+.welcome-section::before {
+    border-color: rgba(198, 94, 135, 0.13);
+    box-shadow: 0 0 0 22px rgba(198, 94, 135, 0.035), 0 0 0 48px rgba(198, 94, 135, 0.025);
+}
+
+.welcome-section::after {
+    background: radial-gradient(circle, rgba(246, 184, 184, 0.3), transparent 70%);
+}
+
+.welcome-section .eyebrow,
+.panel-header .eyebrow {
+    color: var(--deep-violet);
+}
+
+.welcome-section h1 span {
+    color: var(--violet);
+}
+
+.welcome-section h1 span::after {
+    background: linear-gradient(90deg, var(--violet), transparent);
+}
+
+.date-display {
+    border-color: rgba(198, 94, 135, 0.16);
+    color: #8e6072;
+}
+
+.date-display span {
+    color: var(--violet);
+}
+
+.welcome-art {
+    display: block;
+    width: clamp(220px, 24vw, 290px);
+    height: 250px;
+    flex: 0 0 auto;
+    align-self: flex-end;
+    overflow: hidden;
+    border-radius: 48% 48% 28px 28px;
+    background: linear-gradient(145deg, rgba(255, 255, 255, 0.82), rgba(250, 223, 230, 0.48));
+    filter: drop-shadow(0 12px 14px rgba(142, 66, 102, 0.12));
+    animation: sakura-float 5s ease-in-out infinite;
+}
+
+.welcome-illustration {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 85% 55%;
+    transform: scale(1.3);
+}
+
+.tasks-panel {
+    background-image:
+        linear-gradient(135deg, rgba(255, 255, 255, 0.91), rgba(255, 248, 250, 0.8)),
+        url("https://png.pngtree.com/thumb_back/fh260/background/20251025/pngtree-japanese-cityscape-with-mount-fuji-cherry-blossoms-and-cat-image-photo-image_19993704.webp");
+    background-position: center;
+    background-size: cover;
+}
+
+.schedule-panel {
+    background-image:
+        linear-gradient(135deg, rgba(255, 255, 255, 0.9), rgba(255, 248, 250, 0.78)),
+        url("https://png.pngtree.com/thumb_back/fh260/background/20251024/pngtree-pastel-anime-cityscape-with-cat-and-cherry-blossoms-image-stock-image_19971937.webp");
+    background-position: center;
+    background-size: cover;
+}
+
+.stat-card:nth-child(1) {
+    --card-accent: #c65e87;
+    background: linear-gradient(145deg, #fff, rgba(255, 235, 241, 0.82));
+}
+
+.stat-card:nth-child(2) {
+    --card-accent: #78a981;
+}
+
+.stat-card:nth-child(3) {
+    --card-accent: #df936f;
+}
+
+#focusTimeStat {
+    font-family: var(--font-mono);
+    font-size: clamp(18px, 2.4vw, 27px);
+    font-style: normal;
+    font-weight: 500;
+    letter-spacing: -1px;
+    white-space: nowrap;
+}
+
+#focusTimeHint {
+    display: block;
+    max-width: 100%;
+    font-size: 9px;
+    line-height: 1.4;
+}
+
+.primary-button {
+    border-color: rgba(175, 73, 115, 0.2);
+    background: linear-gradient(135deg, #df8aa8 0%, #bd5c84 100%);
+    box-shadow: 0 6px 16px rgba(189, 92, 132, 0.25), inset 0 1px rgba(255, 255, 255, 0.3);
+}
+
+.primary-button:hover {
+    box-shadow: 0 10px 22px rgba(189, 92, 132, 0.32), inset 0 1px rgba(255, 255, 255, 0.3);
+}
+
+.text-button,
+.task-actions button:hover,
+.timer-reset-button:hover {
+    color: var(--deep-violet);
+}
+
+.task-form input:focus,
+.task-form select:focus,
+.task-filters input:focus,
+.task-filters select:focus,
+.schedule-form input:focus,
+.schedule-form select:focus {
+    border-color: rgba(198, 94, 135, 0.5);
+    box-shadow: 0 0 0 4px rgba(198, 94, 135, 0.09);
+}
+
+.small-tag {
+    border-color: rgba(198, 94, 135, 0.16);
+    background: rgba(240, 196, 213, 0.3);
+    color: var(--deep-violet);
+}
+
+.schedule-form {
+    border-color: rgba(198, 94, 135, 0.16);
+    background: linear-gradient(145deg, rgba(240, 196, 213, 0.2), rgba(255, 255, 255, 0.86));
+}
+
+.schedule-empty {
+    border-color: rgba(198, 94, 135, 0.23);
+    background:
+        radial-gradient(circle at 50% 35%, rgba(240, 196, 213, 0.24), transparent 55%),
+        rgba(255, 255, 255, 0.46);
+}
+
+.timer-circle {
+    border-color: rgba(198, 94, 135, 0.2);
+    box-shadow: 0 0 0 9px rgba(240, 196, 213, 0.15), 0 15px 40px rgba(142, 66, 102, 0.1), inset 0 0 20px rgba(240, 196, 213, 0.14);
+}
+
+.timer-circle::before {
+    background: conic-gradient(from -90deg, var(--violet) var(--timer-progress, 0%), rgba(198, 94, 135, 0.12) 0);
+}
+
+@keyframes sakura-float {
+    0%, 100% { transform: translateY(0) rotate(0); }
+    50% { transform: translateY(-5px) rotate(1deg); }
+}
+
+@media (max-width: 760px) {
+    .sidebar {
+        background:
+            radial-gradient(circle at 12% 0%, rgba(255, 255, 255, 0.2), transparent 55%),
+            linear-gradient(110deg, #a64f78 0%, #c66d91 56%, #db91a8 100%);
+        box-shadow: 0 12px 38px rgba(142, 66, 102, 0.28), inset 0 1px rgba(255, 255, 255, 0.22);
+    }
+
+    .welcome-section {
+        min-height: 230px;
+        align-items: center;
+        flex-direction: row;
+        gap: 8px;
+        padding: 22px 18px;
+    }
+
+    .welcome-section > div:first-child {
+        min-width: 0;
+        max-width: none;
+        flex: 1 1 0;
+    }
+
+    .welcome-art {
+        position: static;
+        width: clamp(110px, 32vw, 128px);
+        height: 160px;
+        align-self: center;
+        margin-left: auto;
+        border-radius: 45% 45% 18px 18px;
+    }
+
+    .welcome-illustration {
+        object-position: 88% 55%;
+        transform: scale(1.34);
+    }
+
+}
+
+@media (max-width: 420px) {
+    .welcome-section {
+        min-height: 220px;
+        padding: 20px 14px;
+    }
+
+    .welcome-art {
+        width: 112px;
+        height: 150px;
+    }
+}
